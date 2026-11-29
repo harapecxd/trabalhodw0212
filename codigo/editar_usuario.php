@@ -1,13 +1,16 @@
 <?php
+// Só deixa entrar quem está logado
 require_once "verificar_sessao.php";
 require_once "conexao.php";
 
 $idusuario = $_SESSION['idusuario'];
 
+// Busca os dados da pessoa que está logada
 $sql = "SELECT * FROM usuario WHERE idusuario = $idusuario";
 $resultado = mysqli_query($conexao, $sql);
 $usuario = mysqli_fetch_array($resultado);
 
+// Guarda cada dado numa variável para usar no formulário
 $nome = $usuario['nome'];
 $user = $usuario['user'];
 $email = $usuario['email'];
@@ -25,40 +28,38 @@ $foto = $usuario['foto'];
     <?php require_once "menu.php"; ?>
 
     <div class="container">
-        <h2 class="mb-3">Meu perfil</h2>
+        <h2>Meu perfil</h2>
 
         <?php
+        // Se voltou da página de atualizar com erro, mostra o aviso
         if (isset($_GET['erro'])) {
-            echo "<div class='alert alert-danger'>Esse e-mail ou usuário já está sendo usado.</div>";
+            echo "<p>Esse e-mail ou usuário já está sendo usado.</p>";
         }
         ?>
 
         <form action="atualizar_usuario.php" method="post" enctype="multipart/form-data">
-            <div class="mb-3">
-                <label class="form-label">Nome</label>
-                <input type="text" name="nome" class="form-control" value="<?php echo $nome; ?>" required>
-            </div>
-            <div class="mb-3">
-                <label class="form-label">Usuário</label>
-                <input type="text" name="user" class="form-control" value="<?php echo $user; ?>" required>
-            </div>
-            <div class="mb-3">
-                <label class="form-label">E-mail</label>
-                <input type="text" name="email" class="form-control" value="<?php echo $email; ?>" required>
-            </div>
-            <div class="mb-3">
-                <label class="form-label d-block">Foto atual</label>
-                <?php
-                if ($foto != "") {
-                    echo "<img src='imagem_usuario/$foto' width='100' class='rounded-circle mb-2'>";
-                }
-                ?>
-                <input type="file" name="foto" class="form-control">
-                <div class="form-text">Deixe em branco para manter a foto atual.</div>
-            </div>
+            Nome: <br>
+            <input type="text" name="nome" class="form-control" value="<?php echo $nome; ?>" required> <br>
+
+            Usuário: <br>
+            <input type="text" name="user" class="form-control" value="<?php echo $user; ?>" required> <br>
+
+            E-mail: <br>
+            <input type="text" name="email" class="form-control" value="<?php echo $email; ?>" required> <br>
+
+            Foto atual: <br>
+            <?php
+            // Mostra a foto só se a pessoa tiver uma
+            if ($foto != "") {
+                echo "<img src='imagem_usuario/$foto' width='100'> <br>";
+            }
+            ?>
+
+            Escolha outra foto (se quiser trocar): <br>
+            <input type="file" name="foto" class="form-control"> <br>
 
             <button type="submit" class="btn btn-success">Salvar alterações</button>
-            <a href="home.php" class="btn btn-secondary">Voltar</a>
+            <a href="home.php">Voltar</a>
         </form>
     </div>
 </body>

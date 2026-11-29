@@ -1,13 +1,18 @@
 <?php
+// Só deixa entrar quem está logado
 require_once "verificar_sessao.php";
 require_once "conexao.php";
 
 $idusuario = $_SESSION['idusuario'];
+
+// Pega o id da música que veio no link (editar_musica.php?id=3)
 $idmusica = $_GET['id'];
 
+// Busca a música, só se ela for dessa pessoa
 $sql = "SELECT * FROM musica WHERE idmusica = $idmusica AND idusuario = $idusuario";
 $resultado = mysqli_query($conexao, $sql);
 
+// Se não achou nenhuma música, volta para a lista
 if (mysqli_num_rows($resultado) == 0) {
     header("Location: listar_musica.php");
     exit;
@@ -15,6 +20,7 @@ if (mysqli_num_rows($resultado) == 0) {
 
 $linha = mysqli_fetch_array($resultado);
 
+// Guarda cada dado numa variável para usar no formulário
 $titulo = $linha['titulo'];
 $artista = $linha['artista'];
 $ano = $linha['ano'];
@@ -35,59 +41,38 @@ $favorito = $linha['favorito'];
     <?php require_once "menu.php"; ?>
 
     <div class="container">
-        <h2 class="mb-3">Editar música</h2>
+        <h2>Editar música</h2>
 
         <form action="atualizar_musica.php" method="post">
+            <!-- Campo escondido: guarda qual música está sendo editada -->
             <input type="hidden" name="idmusica" value="<?php echo $idmusica; ?>">
 
-        <div class="mb-3">
-            <label class="form-label">Título</label>
-            <input type="text" name="titulo" class="form-control" value="<?php echo $titulo; ?>" required>
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Artista</label>
-            <input type="text" name="artista" class="form-control" value="<?php echo $artista; ?>">
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Ano de lançamento</label>
-            <input type="number" name="ano" class="form-control" value="<?php echo $ano; ?>" required>
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Dia em que ouviu</label>
-            <input type="date" name="dia_ouvido" class="form-control" value="<?php echo $dia_ouvido; ?>" required>
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Nota</label>
-            <select name="estrelas" class="form-select">
-                <?php
-                for ($i = 1; $i <= 5; $i++) {
-                    if ($i == $estrelas) {
-                        $selecionado = "selected";
-                    } else {
-                        $selecionado = "";
-                    }
+            Título: <br>
+            <input type="text" name="titulo" class="form-control" value="<?php echo $titulo; ?>" required> <br>
 
-                    echo "<option value='$i' $selecionado>$i</option>";
-                }
-                ?>
-            </select>
-        </div>
+            Artista: <br>
+            <input type="text" name="artista" class="form-control" value="<?php echo $artista; ?>"> <br>
 
-        <div class="mb-3">
-            <label class="form-label">Review</label>
-            <textarea name="review" rows="5" class="form-control"><?php echo $review; ?></textarea>
-        </div>
+            Ano de lançamento: <br>
+            <input type="number" name="ano" class="form-control" value="<?php echo $ano; ?>" required> <br>
 
-        <div class="mb-3">
+            Dia em que ouviu: <br>
+            <input type="date" name="dia_ouvido" class="form-control" value="<?php echo $dia_ouvido; ?>" required> <br>
+
+            Nota (de 1 a 5): <br>
+            <input type="number" name="estrelas" class="form-control" min="1" max="5" value="<?php echo $estrelas; ?>" required> <br>
+
+            Review: <br>
+            <textarea name="review" rows="5" class="form-control"><?php echo $review; ?></textarea> <br>
+
             <label>
                 <input type="checkbox" name="favorito" value="1" <?php if ($favorito == 1) { echo "checked"; } ?>>
                 Favorito
-            </label>
-        </div>
+            </label> <br><br>
 
-        <button type="submit" class="btn btn-success">Salvar alterações</button>
-        <a href="listar_musica.php" class="btn btn-secondary">Voltar</a>
-    </form>
+            <button type="submit" class="btn btn-success">Salvar alterações</button>
+            <a href="listar_musica.php">Voltar</a>
+        </form>
     </div>
 </body>
 </html>

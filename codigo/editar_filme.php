@@ -1,13 +1,18 @@
 <?php
+// Só deixa entrar quem está logado
 require_once "verificar_sessao.php";
 require_once "conexao.php";
 
 $idusuario = $_SESSION['idusuario'];
+
+// Pega o id do filme que veio no link (editar_filme.php?id=3)
 $idfilme = $_GET['id'];
 
+// Busca o filme, só se ele for dessa pessoa
 $sql = "SELECT * FROM filme WHERE idfilme = $idfilme AND idusuario = $idusuario";
 $resultado = mysqli_query($conexao, $sql);
 
+// Se não achou nenhum filme, volta para a lista
 if (mysqli_num_rows($resultado) == 0) {
     header("Location: listar_filme.php");
     exit;
@@ -15,6 +20,7 @@ if (mysqli_num_rows($resultado) == 0) {
 
 $linha = mysqli_fetch_array($resultado);
 
+// Guarda cada dado numa variável para usar no formulário
 $titulo = $linha['titulo'];
 $diretor = $linha['diretor'];
 $ano = $linha['ano'];
@@ -22,7 +28,6 @@ $dia_assistido = $linha['dia_assistido'];
 $estrelas = $linha['estrelas'];
 $review = $linha['review'];
 $favorito = $linha['favorito'];
-$poster = $linha['poster'];
 $generos = $linha['generos'];
 ?>
 <!DOCTYPE html>
@@ -37,86 +42,50 @@ $generos = $linha['generos'];
     <?php require_once "menu.php"; ?>
 
     <div class="container">
-        <h2 class="mb-3">Editar filme</h2>
+        <h2>Editar filme</h2>
 
         <form action="atualizar_filme.php" method="post" enctype="multipart/form-data">
+            <!-- Campo escondido: guarda qual filme está sendo editado -->
             <input type="hidden" name="idfilme" value="<?php echo $idfilme; ?>">
 
-        <div class="mb-3">
-            <label class="form-label">Título</label>
-            <input type="text" name="titulo" class="form-control" value="<?php echo $titulo; ?>" required>
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Diretor(a)</label>
-            <input type="text" name="diretor" class="form-control" value="<?php echo $diretor; ?>">
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Ano de lançamento</label>
-            <input type="number" name="ano" class="form-control" value="<?php echo $ano; ?>" required>
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Dia em que assistiu</label>
-            <input type="date" name="dia_assistido" class="form-control" value="<?php echo $dia_assistido; ?>" required>
-        </div>
-        <div class="mb-3">
-            <label class="form-label d-block">Pôster atual</label>
-            <?php
-            if ($poster != "") {
-                echo "<img src='imagem_poster/$poster' width='120' class='mb-2'>";
-            }
-            ?>
-            <input type="file" name="poster" class="form-control">
-            <div class="form-text">Deixe em branco para manter o pôster atual.</div>
-        </div>
+            Título: <br>
+            <input type="text" name="titulo" class="form-control" value="<?php echo $titulo; ?>" required> <br>
 
-        <div class="mb-3">
-            <label class="form-label d-block">Gêneros</label>
-            <?php
-            $lista_generos = ["Ação", "Comédia", "Drama", "Terror", "Ficção científica", "Romance", "Animação", "Suspense"];
+            Diretor(a): <br>
+            <input type="text" name="diretor" class="form-control" value="<?php echo $diretor; ?>"> <br>
 
-            foreach ($lista_generos as $genero) {
-                if (str_contains($generos, $genero)) {
-                    $marcado = "checked";
-                } else {
-                    $marcado = "";
-                }
+            Ano de lançamento: <br>
+            <input type="number" name="ano" class="form-control" value="<?php echo $ano; ?>" required> <br>
 
-                echo "<label class='me-3'><input type='checkbox' name='generos[]' value='$genero' $marcado> $genero</label>";
-            }
-            ?>
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Nota</label>
-            <select name="estrelas" class="form-select">
-                <?php
-                for ($i = 1; $i <= 5; $i++) {
-                    if ($i == $estrelas) {
-                        $selecionado = "selected";
-                    } else {
-                        $selecionado = "";
-                    }
+            Dia em que assistiu: <br>
+            <input type="date" name="dia_assistido" class="form-control" value="<?php echo $dia_assistido; ?>" required> <br>
 
-                    echo "<option value='$i' $selecionado>$i</option>";
-                }
-                ?>
-            </select>
-        </div>
+            Gêneros: <br>
+            <!-- Cada caixinha vem marcada se o gênero já está salvo no filme -->
+            <label><input type="checkbox" name="generos[]" value="Ação" <?php if (str_contains($generos, "Ação")) { echo "checked"; } ?>> Ação</label>
+            <label><input type="checkbox" name="generos[]" value="Comédia" <?php if (str_contains($generos, "Comédia")) { echo "checked"; } ?>> Comédia</label>
+            <label><input type="checkbox" name="generos[]" value="Drama" <?php if (str_contains($generos, "Drama")) { echo "checked"; } ?>> Drama</label>
+            <label><input type="checkbox" name="generos[]" value="Terror" <?php if (str_contains($generos, "Terror")) { echo "checked"; } ?>> Terror</label>
+            <label><input type="checkbox" name="generos[]" value="Ficção científica" <?php if (str_contains($generos, "Ficção científica")) { echo "checked"; } ?>> Ficção científica</label>
+            <label><input type="checkbox" name="generos[]" value="Romance" <?php if (str_contains($generos, "Romance")) { echo "checked"; } ?>> Romance</label>
+            <label><input type="checkbox" name="generos[]" value="Animação" <?php if (str_contains($generos, "Animação")) { echo "checked"; } ?>> Animação</label>
+            <label><input type="checkbox" name="generos[]" value="Suspense" <?php if (str_contains($generos, "Suspense")) { echo "checked"; } ?>> Suspense</label>
+            <br><br>
 
-        <div class="mb-3">
-            <label class="form-label">Review</label>
-            <textarea name="review" rows="5" class="form-control"><?php echo $review; ?></textarea>
-        </div>
+            Nota (de 1 a 5): <br>
+            <input type="number" name="estrelas" class="form-control" min="1" max="5" value="<?php echo $estrelas; ?>" required> <br>
 
-        <div class="mb-3">
+            Review: <br>
+            <textarea name="review" rows="5" class="form-control"><?php echo $review; ?></textarea> <br>
+
             <label>
                 <input type="checkbox" name="favorito" value="1" <?php if ($favorito == 1) { echo "checked"; } ?>>
                 Favorito
-            </label>
-        </div>
+            </label> <br><br>
 
-        <button type="submit" class="btn btn-success">Salvar alterações</button>
-        <a href="listar_filme.php" class="btn btn-secondary">Voltar</a>
-    </form>
+            <button type="submit" class="btn btn-success">Salvar alterações</button>
+            <a href="listar_filme.php">Voltar</a>
+        </form>
     </div>
 </body>
 </html>
