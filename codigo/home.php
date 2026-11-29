@@ -10,8 +10,10 @@ require_once "verificar_sessao.php";
 </head>
 <body>
     <h2>Olá, <?php echo $_SESSION['nome']; ?>!</h2>
-    
-    <img src="imagem_usuario/<?php echo $_SESSION['foto']; ?>" width="100">
+
+    <img src="imagem_usuario/<?php echo $_SESSION['foto']; ?>" width="100"> <br> <br>
+
+    <a href="form_filme.php">Logar filme</a> <br> <br> 
 
     <a href="deslogar.php">Sair...</a>
 </body>
