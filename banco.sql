@@ -22,9 +22,10 @@ USE `banco_replay` ;
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `banco_replay`.`Usuario` (
   `id_usuario` INT NOT NULL,
-  `user` VARCHAR(15) NOT NULL,
+  `user` VARCHAR(50) NOT NULL,
   `email` VARCHAR(100) NOT NULL,
   `senha` VARCHAR(20) NOT NULL,
+  `foto` VARCHAR(200) NOT NULL DEFAULT '',
   PRIMARY KEY (`id_usuario`))
 ENGINE = InnoDB;
 
