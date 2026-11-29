@@ -42,14 +42,18 @@ $musicas = mysqli_query($conexao, $sql_musicas);
         }
         ?>
 
-        <h4 class="mt-4">O que você quer logar hoje?</h4> <br>
+        <br><br>
+
+        <h4>O que você quer logar hoje?</h4>
         <a href="form_filme.php" class="btn btn-success">Filme</a>
         <a href="form_serie.php" class="btn btn-success">Série</a>
         <a href="form_musica.php" class="btn btn-success">Música</a>
 
-        <h4 class="mt-5">Meus favoritos</h4>
+        <br><br>
 
-        <h5 class="mt-3">Filmes</h5>
+        <h4>Meus favoritos</h4>
+
+        <h4>Filmes</h4>
         <?php
         // Repete uma vez para cada filme favorito
         while ($linha = mysqli_fetch_array($filmes)) {
@@ -60,7 +64,7 @@ $musicas = mysqli_query($conexao, $sql_musicas);
         }
         ?>
 
-        <h5 class="mt-3">Séries</h5>
+        <h4>Séries</h4>
         <?php
         while ($linha = mysqli_fetch_array($series)) {
             $titulo = $linha['titulo'];
@@ -70,7 +74,7 @@ $musicas = mysqli_query($conexao, $sql_musicas);
         }
         ?>
 
-        <h5 class="mt-3">Músicas</h5>
+        <h4>Músicas</h4>
         <?php
         while ($linha = mysqli_fetch_array($musicas)) {
             $titulo = $linha['titulo'];
@@ -80,9 +84,7 @@ $musicas = mysqli_query($conexao, $sql_musicas);
             echo "<p>$titulo ($artista) - nota $estrelas/5</p>";
         }
         ?>
-
     <a href="listar_favoritos.php">Ver todos os favoritos</a>
-
     </div>
 </body>
 </html>
