@@ -13,8 +13,10 @@ require_once "verificar_sessao.php";
 
     <img src="imagem_usuario/<?php echo $_SESSION['foto']; ?>" width="100"> <br> <br>
 
-    <a href="form_filme.php">Logar filme</a> <br> <br> 
-
+    <a href="form_filme.php">Logar filme</a> <br>
+    <a href="listar_filme.php">Meus filmes</a> <br>
+    <a href="form_serie.php">Logar série</a> <br>
+    <a href="listar_serie.php">Minhas series</a> <br>
     <a href="deslogar.php">Sair...</a>
 </body>
 </html>
