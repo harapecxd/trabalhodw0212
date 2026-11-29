@@ -17,6 +17,9 @@ require_once "verificar_sessao.php";
     <a href="listar_filme.php">Meus filmes</a> <br>
     <a href="form_serie.php">Logar série</a> <br>
     <a href="listar_serie.php">Minhas series</a> <br>
+    <a href="form_musica.php">Logar musica</a> <br>
+    <a href="listar_musica.php">Minhas musicas</a> <br>
+
     <a href="deslogar.php">Sair...</a>
 </body>
 </html>
