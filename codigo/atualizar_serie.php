@@ -1,0 +1,28 @@
+<?php
+require_once "verificar_sessao.php";
+require_once "conexao.php";
+
+$idusuario = $_SESSION['idusuario'];
+
+$idserie = $_POST['idserie'];
+$titulo = $_POST['titulo'];
+$criador = $_POST['criador'];
+$ano = $_POST['ano'];
+$dia_assistido = $_POST['dia_assistido'];
+$estrelas = $_POST['estrelas'];
+$review = $_POST['review'];
+
+if (isset($_POST['favorito'])) {
+    $favorito = 1;
+} else {
+    $favorito = 0;
+}
+
+$sql = "UPDATE serie SET titulo = '$titulo', criador = '$criador', ano = $ano, dia_assistido = '$dia_assistido',
+estrelas = $estrelas, review = '$review', favorito = $favorito
+WHERE idserie = $idserie AND idusuario = $idusuario";
+
+mysqli_query($conexao, $sql);
+
+header("Location: listar_serie.php");
+?>

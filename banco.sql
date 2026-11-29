@@ -63,6 +63,7 @@ CREATE TABLE IF NOT EXISTS `banco_replay`.`Filmes` (
   `dia_assistido` DATE NOT NULL,
   `estrelas` VARCHAR(5) NOT NULL,
   `Usuario_id_usuario` INT NOT NULL,
+  'generos' VARCHAR(200) NOT NULL,
   PRIMARY KEY (`id_filme`),
   INDEX `fk_Filmes_Usuario1_idx` (`Usuario_id_usuario` ASC) VISIBLE,
   CONSTRAINT `fk_Filmes_Usuario1`

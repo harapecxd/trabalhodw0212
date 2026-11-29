@@ -7,39 +7,54 @@ require_once "verificar_sessao.php";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Logar música</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
-    <h2>Logar música</h2>
+    <?php require_once "menu.php"; ?>
 
-    <form action="salvar_musica.php" method="post">
-        Título: <br>
-        <input type="text" name="titulo" required> <br><br>
+    <div class="container">
+        <h2 class="mb-3">Logar música</h2>
 
-        Artista: <br>
-        <input type="text" name="artista"> <br><br>
+        <form action="salvar_musica.php" method="post">
+        <div class="mb-3">
+            <label class="form-label">Título</label>
+            <input type="text" name="titulo" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Artista</label>
+            <input type="text" name="artista" class="form-control">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Ano de lançamento</label>
+            <input type="number" name="ano" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Dia em que ouviu</label>
+            <input type="date" name="dia_ouvido" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Nota</label>
+            <select name="estrelas" class="form-select">
+                <option value="1">1 estrela</option>
+                <option value="2">2 estrelas</option>
+                <option value="3">3 estrelas</option>
+                <option value="4">4 estrelas</option>
+                <option value="5">5 estrelas</option>
+            </select>
+        </div>
 
-        Ano de lançamento: <br>
-        <input type="number" name="ano" required> <br><br>
+        <div class="mb-3">
+            <label class="form-label">Review</label>
+            <textarea name="review" rows="5" class="form-control"></textarea>
+        </div>
 
-        Dia em que ouviu: <br>
-        <input type="date" name="dia_ouvido" required> <br><br>
+        <div class="mb-3">
+            <label><input type="checkbox" name="favorito" value="1"> Favorito</label>
+        </div>
 
-        Nota: <br>
-        <select name="estrelas">
-            <option value="1">1 estrela</option>
-            <option value="2">2 estrelas</option>
-            <option value="3">3 estrelas</option>
-            <option value="4">4 estrelas</option>
-            <option value="5">5 estrelas</option>
-        </select> <br><br>
-
-        Review: <br>
-        <textarea name="review" rows="5" cols="40"></textarea> <br><br>
-
-        <input type="checkbox" name="favorito" value="1"> Favorito <br><br>
-
-        <input type="submit" value="Salvar">
-        <a href="home.php">Voltar...</a>
+        <button type="submit" class="btn btn-success">Salvar</button>
+        <a href="listar_musica.php" class="btn btn-secondary">Voltar</a>
     </form>
+    </div>
 </body>
 </html>

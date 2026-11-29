@@ -1,5 +1,22 @@
 <?php
+// Só deixa entrar quem está logado
 require_once "verificar_sessao.php";
+
+// Conecta no banco de dados
+require_once "conexao.php";
+
+// Pega o id de quem fez login
+$idusuario = $_SESSION['idusuario'];
+
+// Busca só os favoritos dessa pessoa (favorito = 1)
+$sql_filmes = "SELECT * FROM filme WHERE idusuario = $idusuario AND favorito = 1";
+$filmes = mysqli_query($conexao, $sql_filmes);
+
+$sql_series = "SELECT * FROM serie WHERE idusuario = $idusuario AND favorito = 1";
+$series = mysqli_query($conexao, $sql_series);
+
+$sql_musicas = "SELECT * FROM musica WHERE idusuario = $idusuario AND favorito = 1";
+$musicas = mysqli_query($conexao, $sql_musicas);
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -7,19 +24,65 @@ require_once "verificar_sessao.php";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Replay</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
-    <h2>Olá, <?php echo $_SESSION['nome']; ?>!</h2>
+    <?php require_once "menu.php"; ?>
 
-    <img src="imagem_usuario/<?php echo $_SESSION['foto']; ?>" width="100"> <br> <br>
+    <div class="container">
 
-    <a href="form_filme.php">Logar filme</a> <br>
-    <a href="listar_filme.php">Meus filmes</a> <br>
-    <a href="form_serie.php">Logar série</a> <br>
-    <a href="listar_serie.php">Minhas series</a> <br>
-    <a href="form_musica.php">Logar musica</a> <br>
-    <a href="listar_musica.php">Minhas musicas</a> <br>
+        <h2>Olá, <?php echo $_SESSION['nome']; ?>!</h2>
 
-    <a href="deslogar.php">Sair...</a>
+        <?php
+        // Mostra a foto só se a pessoa tiver uma
+        $foto = $_SESSION['foto'];
+
+        if ($foto != "") {
+            echo "<img src='imagem_usuario/$foto' width='100'>";
+        }
+        ?>
+
+        <h4 class="mt-4">O que você quer logar hoje?</h4> <br>
+        <a href="form_filme.php" class="btn btn-success">Filme</a>
+        <a href="form_serie.php" class="btn btn-success">Série</a>
+        <a href="form_musica.php" class="btn btn-success">Música</a>
+
+        <h4 class="mt-5">Meus favoritos</h4>
+
+        <h5 class="mt-3">Filmes</h5>
+        <?php
+        // Repete uma vez para cada filme favorito
+        while ($linha = mysqli_fetch_array($filmes)) {
+            $titulo = $linha['titulo'];
+            $estrelas = $linha['estrelas'];
+
+            echo "<p>$titulo - nota $estrelas/5</p>";
+        }
+        ?>
+
+        <h5 class="mt-3">Séries</h5>
+        <?php
+        while ($linha = mysqli_fetch_array($series)) {
+            $titulo = $linha['titulo'];
+            $estrelas = $linha['estrelas'];
+
+            echo "<p>$titulo - nota $estrelas/5</p>";
+        }
+        ?>
+
+        <h5 class="mt-3">Músicas</h5>
+        <?php
+        while ($linha = mysqli_fetch_array($musicas)) {
+            $titulo = $linha['titulo'];
+            $artista = $linha['artista'];
+            $estrelas = $linha['estrelas'];
+
+            echo "<p>$titulo ($artista) - nota $estrelas/5</p>";
+        }
+        ?>
+
+    <a href="listar_favoritos.php">Ver todos os favoritos</a>
+
+    </div>
 </body>
 </html>

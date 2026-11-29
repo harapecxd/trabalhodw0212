@@ -1,20 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Replay</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
-    <form action="verificar_login.php" method="post">
-        E-mail: <br>
-        <input type="text" name="email"> <br>
-        Senha: <br>
-        <input type="text" name="senha"> <br> <br>
+    <div class="container" style="max-width: 400px;">
+        <h2 class="mt-5 mb-4">Replay</h2>
 
-        <input type="submit" value="Logar">
-    </form>
+        <?php
+        if (isset($_GET['erro'])) {
+            echo "<div class='alert alert-danger'>E-mail ou senha incorretos.</div>";
+        }
+        ?>
 
-    <a href="form_usuario.php">Não tenho cadastro.</a>
+        <form action="verificar_login.php" method="post">
+            <div class="mb-3">
+                <label class="form-label">E-mail</label>
+                <input type="text" name="email" class="form-control">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Senha</label>
+                <input type="password" name="senha" class="form-control">
+            </div>
+
+            <button type="submit" class="btn btn-success">Logar</button>
+            <a href="form_usuario.php">Não tem conta? Crie agora!</a>
+        </form>
+    </div>
 </body>
 </html>
