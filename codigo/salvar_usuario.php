@@ -21,6 +21,7 @@ move_uploaded_file($caminho_temporario, $caminho_destino);
 
 $sql = "INSERT INTO usuario (nome, user, email, senha, foto) VALUES ('$nome', '$user', '$email', '$senha_nova', '$novo_nome')";
 
+
 mysqli_query($conexao, $sql);
 
 header("Location: index.php");

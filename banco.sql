@@ -20,11 +20,12 @@ USE `banco_replay` ;
 -- -----------------------------------------------------
 -- Table `banco_replay`.`Usuario`
 -- -----------------------------------------------------
-CREATE TABLE IF NOT EXISTS `banco_replay`.`Usuario` (
-  `id_usuario` INT NOT NULL,
+CREATE TABLE IF NOT EXISTS `banco_replay`.`usuario` (
+  `id_usuario` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `nome` VARCHAR(50) NOT NULL,
   `user` VARCHAR(50) NOT NULL,
   `email` VARCHAR(100) NOT NULL,
-  `senha` VARCHAR(20) NOT NULL,
+  `senha` VARCHAR(255) NOT NULL,
   `foto` VARCHAR(200) NOT NULL DEFAULT '',
   PRIMARY KEY (`id_usuario`))
 ENGINE = InnoDB;
@@ -34,7 +35,7 @@ ENGINE = InnoDB;
 -- Table `banco_replay`.`Musicas`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `banco_replay`.`Musicas` (
-  `id_musica` INT NOT NULL,
+  `id_musica` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
   `nome` VARCHAR(45) NOT NULL,
   `artista` VARCHAR(45) NOT NULL,
   `opinião` VARCHAR(200) NOT NULL,
@@ -55,7 +56,7 @@ ENGINE = InnoDB;
 -- Table `banco_replay`.`Filmes`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `banco_replay`.`Filmes` (
-  `id_filme` INT NOT NULL,
+  `id_filme` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
   `nome` VARCHAR(45) NOT NULL,
   `diretor` VARCHAR(45) NOT NULL,
   `ano_lancamento` VARCHAR(45) NOT NULL,
@@ -79,7 +80,7 @@ ENGINE = InnoDB;
 -- Table `banco_replay`.`Series`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `banco_replay`.`Series` (
-  `id_serie` INT NOT NULL,
+  `id_serie` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
   `nome` VARCHAR(45) NOT NULL,
   `diretor` VARCHAR(45) NOT NULL,
   `ano_lancamento` VARCHAR(45) NOT NULL,
@@ -101,10 +102,10 @@ ENGINE = InnoDB;
 -- Table `banco_replay`.`favoritos`
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `banco_replay`.`favoritos` (
-  `id_serie` INT NOT NULL,
-  `id_filme` INT NOT NULL,
-  `id_musica` INT NOT NULL,
-  `id_usuario` INT NOT NULL,
+  `id_serie` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `id_filme` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `id_musica` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `id_usuario` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
   INDEX `fk_favoritos_Series1_idx` (`id_serie` ASC) VISIBLE,
   INDEX `fk_favoritos_Filmes1_idx` (`id_filme` ASC) VISIBLE,
   INDEX `fk_favoritos_Musicas1_idx` (`id_musica` ASC) VISIBLE,
