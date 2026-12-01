@@ -34,19 +34,19 @@ $resultados = mysqli_query($conexao, $sql);
             $idfilme = $linha['idfilme'];
             $titulo = $linha['titulo'];
             $diretor = $linha['diretor'];
-            $ano = $linha['ano'];
+            $ano_lancamento = $linha['ano_lancamento'];
             $dia_assistido = $linha['dia_assistido'];
+            $generos = $linha['generos'];
             $estrelas = $linha['estrelas'];
             $review = $linha['review'];
             $favorito = $linha['favorito'];
-            $generos = $linha['generos'];
 
             echo "<div class='card mb-3'>";
             echo "<div class='row g-0'>";
 
             echo "<div class='col'>";
             echo "<div class='card-body'>";
-            echo "<h5 class='card-title'>$titulo ($ano)</h5>";
+            echo "<h5 class='card-title'>$titulo ($ano_lancamento)</h5>";
 
             if ($favorito == 1) {
                 echo "<span class='badge bg-danger mb-2'>Favorito</span>";

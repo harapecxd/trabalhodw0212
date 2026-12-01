@@ -33,8 +33,8 @@ $resultados = mysqli_query($conexao, $sql);
         while ($linha = mysqli_fetch_array($resultados)) {
             $idserie = $linha['idserie'];
             $titulo = $linha['titulo'];
-            $criador = $linha['criador'];
-            $ano = $linha['ano'];
+            $diretor = $linha['diretor'];
+            $ano_lancamento = $linha['ano_lancamento'];
             $dia_assistido = $linha['dia_assistido'];
             $estrelas = $linha['estrelas'];
             $review = $linha['review'];
@@ -45,13 +45,13 @@ $resultados = mysqli_query($conexao, $sql);
 
             echo "<div class='col'>";
             echo "<div class='card-body'>";
-            echo "<h5 class='card-title'>$titulo ($ano)</h5>";
+            echo "<h5 class='card-title'>$titulo ($ano_lancamento)</h5>";
 
             if ($favorito == 1) {
                 echo "<span class='badge bg-danger mb-2'>Favorito</span>";
             }
 
-            echo "<p class='mb-1'>Criador(a): $criador</p>";
+            echo "<p class='mb-1'>Diretor(a): $diretor</p>";
             echo "<p class='mb-1'>Assistido em: $dia_assistido</p>";
             echo "<p class='mb-1'>Nota: $estrelas/5</p>";
             echo "<p class='mt-2'>$review</p>";

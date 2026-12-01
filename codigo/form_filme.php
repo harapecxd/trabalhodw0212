@@ -1,4 +1,5 @@
 <?php
+// Só deixa entrar quem está logado
 require_once "verificar_sessao.php";
 ?>
 <!DOCTYPE html>
@@ -13,58 +14,49 @@ require_once "verificar_sessao.php";
     <?php require_once "menu.php"; ?>
 
     <div class="container">
-        <h2 class="mb-3">Logar filme</h2>
+        <h2>Logar filme</h2>
 
-        <form action="salvar_filme.php" method="post" enctype="multipart/form-data">
-        <div class="mb-3">
-            <label class="form-label">Título</label>
-            <input type="text" name="titulo" class="form-control" required>
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Diretor(a)</label>
-            <input type="text" name="diretor" class="form-control">
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Ano de lançamento</label>
-            <input type="number" name="ano" class="form-control" required>
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Dia em que assistiu</label>
-            <input type="date" name="dia_assistido" class="form-control" required>
-        </div>
-        <div class="mb-3">
-            <label class="form-label d-block">Gêneros</label>
-            <?php
-            $lista_generos = ["Ação", "Comédia", "Drama", "Terror", "Ficção científica", "Romance", "Animação", "Suspense"];
+        <form action="salvar_filme.php" method="post">
+            Título: <br>
+            <input type="text" name="titulo" class="form-control"> <br><br>
 
-            foreach ($lista_generos as $genero) {
-                echo "<label class='me-3'><input type='checkbox' name='generos[]' value='$genero'> $genero</label>";
-            }
-            ?>
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Nota</label>
+            Diretor(a): <br>
+            <input type="text" name="diretor" class="form-control"> <br><br>
+
+            Ano de lançamento: <br>
+            <input type="number" name="ano_lancamento" class="form-control"> <br><br>
+
+            Dia em que assistiu: <br>
+            <input type="date" name="dia_assistido" class="form-control"> <br><br>
+
+            Gêneros: <br>
+            <label><input type="checkbox" name="generos[]" value="Ação"> Ação</label>
+            <label><input type="checkbox" name="generos[]" value="Comédia"> Comédia</label>
+            <label><input type="checkbox" name="generos[]" value="Drama"> Drama</label>
+            <label><input type="checkbox" name="generos[]" value="Terror"> Terror</label>
+            <label><input type="checkbox" name="generos[]" value="Ficção científica"> Ficção científica</label>
+            <label><input type="checkbox" name="generos[]" value="Romance"> Romance</label>
+            <label><input type="checkbox" name="generos[]" value="Animação"> Animação</label>
+            <label><input type="checkbox" name="generos[]" value="Suspense"> Suspense</label>
+            <br><br>
+
+            Nota: <br>
             <select name="estrelas" class="form-select">
                 <option value="1">1 estrela</option>
                 <option value="2">2 estrelas</option>
                 <option value="3">3 estrelas</option>
                 <option value="4">4 estrelas</option>
                 <option value="5">5 estrelas</option>
-            </select>
-        </div>
+            </select> <br><br>
 
-        <div class="mb-3">
-            <label class="form-label">Review</label>
-            <textarea name="review" rows="5" class="form-control"></textarea>
-        </div>
+            Review: <br>
+            <textarea name="review" rows="5" class="form-control"></textarea> <br><br>
 
-        <div class="mb-3">
-            <label><input type="checkbox" name="favorito" value="1"> Favorito</label>
-        </div>
+            <input type="checkbox" name="favorito" value="1"> Favorito <br><br>
 
-        <button type="submit" class="btn btn-success">Salvar</button>
-        <a href="listar_filme.php" class="btn btn-secondary">Voltar</a>
-    </form>
+            <input type="submit" value="Salvar" class="btn btn-success">
+            <a href="listar_filme.php">Voltar</a>
+        </form>
     </div>
 </body>
 </html>

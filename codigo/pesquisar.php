@@ -18,7 +18,7 @@ AND (titulo LIKE '%$valor%' OR diretor LIKE '%$valor%' OR generos LIKE '%$valor%
 $filmes = mysqli_query($conexao, $sql_filmes);
 
 $sql_series = "SELECT * FROM serie WHERE idusuario = $idusuario
-AND (titulo LIKE '%$valor%' OR criador LIKE '%$valor%')";
+AND (titulo LIKE '%$valor%' OR diretor LIKE '%$valor%')";
 $series = mysqli_query($conexao, $sql_series);
 
 $sql_musicas = "SELECT * FROM musica WHERE idusuario = $idusuario
@@ -49,10 +49,10 @@ $musicas = mysqli_query($conexao, $sql_musicas);
         while ($linha = mysqli_fetch_array($filmes)) {
             $idfilme = $linha['idfilme'];
             $titulo = $linha['titulo'];
-            $ano = $linha['ano'];
+            $ano_lancamento = $linha['ano_lancamento'];
             $estrelas = $linha['estrelas'];
 
-            echo "<p>$titulo ($ano) - nota $estrelas/5 <a href='editar_filme.php?id=$idfilme'>Editar</a></p>";
+            echo "<p>$titulo ($ano_lancamento) - nota $estrelas/5 <a href='editar_filme.php?id=$idfilme'>Editar</a></p>";
         }
         ?>
 
@@ -61,10 +61,10 @@ $musicas = mysqli_query($conexao, $sql_musicas);
         while ($linha = mysqli_fetch_array($series)) {
             $idserie = $linha['idserie'];
             $titulo = $linha['titulo'];
-            $ano = $linha['ano'];
+            $ano_lancamento = $linha['ano_lancamento'];
             $estrelas = $linha['estrelas'];
 
-            echo "<p>$titulo ($ano) - nota $estrelas/5 <a href='editar_serie.php?id=$idserie'>Editar</a></p>";
+            echo "<p>$titulo ($ano_lancamento) - nota $estrelas/5 <a href='editar_serie.php?id=$idserie'>Editar</a></p>";
         }
         ?>
 

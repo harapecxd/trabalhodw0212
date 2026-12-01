@@ -1,4 +1,5 @@
 <?php
+// Só deixa entrar quem está logado
 require_once "verificar_sessao.php";
 ?>
 <!DOCTYPE html>
@@ -13,48 +14,38 @@ require_once "verificar_sessao.php";
     <?php require_once "menu.php"; ?>
 
     <div class="container">
-        <h2 class="mb-3">Logar série</h2>
+        <h2>Logar série</h2>
 
         <form action="salvar_serie.php" method="post">
-        <div class="mb-3">
-            <label class="form-label">Título</label>
-            <input type="text" name="titulo" class="form-control" required>
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Criador(a)</label>
-            <input type="text" name="criador" class="form-control">
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Ano de lançamento</label>
-            <input type="number" name="ano" class="form-control" required>
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Dia em que assistiu</label>
-            <input type="date" name="dia_assistido" class="form-control" required>
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Nota</label>
+            Título: <br>
+            <input type="text" name="titulo" class="form-control"> <br><br>
+
+            Diretor(a): <br>
+            <input type="text" name="diretor" class="form-control"> <br><br>
+
+            Ano de lançamento: <br>
+            <input type="number" name="ano_lancamento" class="form-control"> <br><br>
+
+            Dia em que assistiu: <br>
+            <input type="date" name="dia_assistido" class="form-control"> <br><br>
+
+            Nota: <br>
             <select name="estrelas" class="form-select">
                 <option value="1">1 estrela</option>
                 <option value="2">2 estrelas</option>
                 <option value="3">3 estrelas</option>
                 <option value="4">4 estrelas</option>
                 <option value="5">5 estrelas</option>
-            </select>
-        </div>
+            </select> <br><br>
 
-        <div class="mb-3">
-            <label class="form-label">Review</label>
-            <textarea name="review" rows="5" class="form-control"></textarea>
-        </div>
+            Review: <br>
+            <textarea name="review" rows="5" class="form-control"></textarea> <br><br>
 
-        <div class="mb-3">
-            <label><input type="checkbox" name="favorito" value="1"> Favorito</label>
-        </div>
+            <input type="checkbox" name="favorito" value="1"> Favorito <br><br>
 
-        <button type="submit" class="btn btn-success">Salvar</button>
-        <a href="listar_serie.php" class="btn btn-secondary">Voltar</a>
-    </form>
+            <input type="submit" value="Salvar" class="btn btn-success">
+            <a href="listar_serie.php">Voltar</a>
+        </form>
     </div>
 </body>
 </html>

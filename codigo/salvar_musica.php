@@ -6,10 +6,12 @@ $idusuario = $_SESSION['idusuario'];
 
 $titulo = $_POST['titulo'];
 $artista = $_POST['artista'];
-$ano = $_POST['ano'];
+$ano_lancamento = $_POST['ano_lancamento'];
 $dia_ouvido = $_POST['dia_ouvido'];
 $estrelas = $_POST['estrelas'];
 $review = $_POST['review'];
+$favorito = $_POST['favorito'];
+$idusuario = $_SESSION['idusuario'];
 
 if (isset($_POST['favorito'])) {
     $favorito = 1;
@@ -17,8 +19,8 @@ if (isset($_POST['favorito'])) {
     $favorito = 0;
 }
 
-$sql = "INSERT INTO musica (titulo, artista, ano, dia_ouvido, estrelas, review, favorito, idusuario)
-VALUES ('$titulo', '$artista', $ano, '$dia_ouvido', $estrelas, '$review', $favorito, $idusuario)";
+$sql = "INSERT INTO musica (titulo, artista, ano_lancamento, dia_ouvido, estrelas, review, favorito, idusuario)
+VALUES ('$titulo', '$artista', '$ano_lancamento', '$dia_ouvido', '$estrelas', '$review', '$favorito', $idusuario)";
 
 mysqli_query($conexao, $sql);
 

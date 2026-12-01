@@ -36,7 +36,7 @@ $musicas = mysqli_query($conexao, $sql_musicas);
 
             while ($filme = mysqli_fetch_array($filmes)) {
                 echo "<li class='list-group-item d-flex justify-content-between'>";
-                echo $filme['titulo'] . " (" . $filme['ano'] . ") - " . $filme['estrelas'] . "/5";
+                echo $filme['titulo'] . " (" . $filme['ano_lancamento'] . ") - " . $filme['estrelas'] . "/5";
                 echo "<a href='editar_filme.php?id=" . $filme['idfilme'] . "'>Editar</a>";
                 echo "</li>";
             }
@@ -52,7 +52,7 @@ $musicas = mysqli_query($conexao, $sql_musicas);
 
             while ($serie = mysqli_fetch_array($series)) {
                 echo "<li class='list-group-item d-flex justify-content-between'>";
-                echo $serie['titulo'] . " (" . $serie['ano'] . ") - " . $serie['estrelas'] . "/5";
+                echo $serie['titulo'] . " (" . $serie['ano_lancamento'] . ") - " . $serie['estrelas'] . "/5";
                 echo "<a href='editar_serie.php?id=" . $serie['idserie'] . "'>Editar</a>";
                 echo "</li>";
             }

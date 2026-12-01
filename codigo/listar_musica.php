@@ -34,7 +34,7 @@ $resultados = mysqli_query($conexao, $sql);
             $idmusica = $linha['idmusica'];
             $titulo = $linha['titulo'];
             $artista = $linha['artista'];
-            $ano = $linha['ano'];
+            $ano_lancamento = $linha['ano_lancamento'];
             $dia_ouvido = $linha['dia_ouvido'];
             $estrelas = $linha['estrelas'];
             $review = $linha['review'];
@@ -45,7 +45,7 @@ $resultados = mysqli_query($conexao, $sql);
 
             echo "<div class='col'>";
             echo "<div class='card-body'>";
-            echo "<h5 class='card-title'>$titulo ($ano)</h5>";
+            echo "<h5 class='card-title'>$titulo ($ano_lancamento)</h5>";
 
             if ($favorito == 1) {
                 echo "<span class='badge bg-danger mb-2'>Favorito</span>";
