@@ -3,13 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Replay</title>
+    <title>Replay Room</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="style.css" rel="stylesheet">
 </head>
 <body>
     <div class="container" style="max-width: 400px;">
-        <h2 class="mt-5 mb-4">Replay</h2>
+        <h2 class="mt-5 mb-4">Replay Room </h2>
+        <br><br>
+        <h6 class="slogan">Colecione experiências, não apenas títulos!</h6> <br><br><br>
 
         <?php
         if (isset($_GET['erro'])) {

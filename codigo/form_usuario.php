@@ -9,7 +9,7 @@
 </head>
 <body>
     <div class="container">
-        <h2>Criar conta</h2>
+        <h2>Crie sua conta aqui!</h2>
 
         <form action="salvar_usuario.php" method="post" enctype="multipart/form-data">
             Nome: <br>
