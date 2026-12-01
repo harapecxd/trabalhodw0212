@@ -24,12 +24,12 @@ CREATE TABLE IF NOT EXISTS `banco_replay`.`usuario` (
   `idusuario` INT NOT NULL AUTO_INCREMENT,
   `nome` VARCHAR(100) NOT NULL,
   `user` VARCHAR(50) NOT NULL,
-  `emaIl` VARCHAR(120) NOT NULL,
+  `email` VARCHAR(120) NOT NULL,
   `senha` VARCHAR(200) NOT NULL,
   `foto` VARCHAR(200) NOT NULL DEFAULT ' ',
   PRIMARY KEY (`idusuario`),
   UNIQUE INDEX `user_UNIQUE` (`user` ASC) VISIBLE,
-  UNIQUE INDEX `emaIl_UNIQUE` (`emaIl` ASC) VISIBLE)
+  UNIQUE INDEX `email_UNIQUE` (`email` ASC) VISIBLE)
 ENGINE = InnoDB;
 
 
