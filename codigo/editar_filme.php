@@ -55,7 +55,7 @@ $generos = $linha['generos'];
             <input type="text" name="diretor" class="form-control" value="<?php echo $diretor; ?>"> <br>
 
             Ano de lançamento: <br>
-            <input type="number" name="ano" class="form-control" value="<?php echo $ano; ?>" required> <br>
+            <input type="number" name="ano_lancamento" class="form-control" value="<?php echo $ano_lancamento; ?>" required> <br>
 
             Dia em que assistiu: <br>
             <input type="date" name="dia_assistido" class="form-control" value="<?php echo $dia_assistido; ?>" required> <br>

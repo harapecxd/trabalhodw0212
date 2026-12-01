@@ -22,8 +22,8 @@ $linha = mysqli_fetch_array($resultado);
 
 // Guarda cada dado numa variável para usar no formulário
 $titulo = $linha['titulo'];
-$criador = $linha['criador'];
-$ano = $linha['ano'];
+$diretor = $linha['diretor'];
+$ano_lancamento = $linha['ano_lancamento'];
 $dia_assistido = $linha['dia_assistido'];
 $estrelas = $linha['estrelas'];
 $review = $linha['review'];
@@ -50,11 +50,11 @@ $favorito = $linha['favorito'];
             Título: <br>
             <input type="text" name="titulo" class="form-control" value="<?php echo $titulo; ?>" required> <br>
 
-            Criador(a): <br>
-            <input type="text" name="criador" class="form-control" value="<?php echo $criador; ?>"> <br>
+            Diretor(a): <br>
+            <input type="text" name="diretor" class="form-control" value="<?php echo $diretor; ?>"> <br>
 
             Ano de lançamento: <br>
-            <input type="number" name="ano" class="form-control" value="<?php echo $ano; ?>" required> <br>
+            <input type="number" name="ano_lancamento" class="form-control" value="<?php echo $ano_lancamento; ?>" required> <br>
 
             Dia em que assistiu: <br>
             <input type="date" name="dia_assistido" class="form-control" value="<?php echo $dia_assistido; ?>" required> <br>

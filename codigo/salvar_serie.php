@@ -10,7 +10,6 @@ $ano_lancamento = $_POST['ano_lancamento'];
 $dia_assistido = $_POST['dia_assistido'];
 $estrelas = $_POST['estrelas'];
 $review = $_POST['review'];
-$favorito = $_POST['favorito'];
 $idusuario = $_SESSION['idusuario'];
 
 if (isset($_POST['favorito'])) {
