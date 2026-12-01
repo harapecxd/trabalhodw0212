@@ -19,8 +19,8 @@ if (isset($_POST['favorito'])) {
     $favorito = 0;
 }
 
-$sql = "INSERT INTO filme (titulo, diretor, ano_lancamento, dia_assistido, generos, estrelas, review, idusuario)
-VALUES ('$titulo', '$diretor', $ano_lancamento, '$dia_assistido', '$generos', '$estrelas', '$review', '$idusuario')";
+$sql = "INSERT INTO filme (titulo, diretor, ano_lancamento, dia_assistido, generos, estrelas, review, favorito, idusuario)
+VALUES ('$titulo', '$diretor', '$ano_lancamento', '$dia_assistido', '$generos', '$estrelas', '$review', '$favorito', '$idusuario')";
 
 mysqli_query($conexao, $sql);
 
