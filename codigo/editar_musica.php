@@ -35,6 +35,7 @@ $favorito = $linha['favorito'];
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Editar música</title>
+    <link href="style.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
@@ -59,9 +60,15 @@ $favorito = $linha['favorito'];
             Dia em que ouviu: <br>
             <input type="date" name="dia_ouvido" class="form-control" value="<?php echo $dia_ouvido; ?>" required> <br>
 
-            Nota (de 1 a 5): <br>
-            <input type="number" name="estrelas" class="form-control" min="1" max="5" value="<?php echo $estrelas; ?>" required> <br>
-
+            Nota: <br>
+            <div class="estrelas">
+              <input type="radio" id="estrela5" name="estrelas" value="5"><label for="estrela5">★</label>
+              <input type="radio" id="estrela4" name="estrelas" value="4"><label for="estrela4">★</label>
+              <input type="radio" id="estrela3" name="estrelas" value="3"><label for="estrela3">★</label>
+              <input type="radio" id="estrela2" name="estrelas" value="2"><label for="estrela2">★</label>
+              <input type="radio" id="estrela1" name="estrelas" value="1" required><label for="estrela1">★</label>
+            </div> <br><br>
+            
             Review: <br>
             <textarea name="review" rows="5" class="form-control"><?php echo $review; ?></textarea> <br>
 

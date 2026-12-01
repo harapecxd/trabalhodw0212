@@ -24,6 +24,7 @@ $musicas = mysqli_query($conexao, $sql_musicas);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Replay Room</title>
+    <link href="style.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
@@ -31,12 +32,13 @@ $musicas = mysqli_query($conexao, $sql_musicas);
 
     <div class="container">
 
-        <h2>Olá, <?php echo $_SESSION['nome']; ?>!</h2>
+        <h2 class="saudacao">Olá, <?php echo $_SESSION['nome']; ?>!</h2>
 
         <?php
         // Mostra a foto só se a pessoa tiver uma
+        
         $foto = $_SESSION['foto'];
-
+        
         if ($foto != "") {
             echo "<img src='imagem_usuario/$foto' width='100'>";
         }

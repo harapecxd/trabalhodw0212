@@ -52,7 +52,7 @@ $musicas = mysqli_query($conexao, $sql_musicas);
             $ano_lancamento = $linha['ano_lancamento'];
             $estrelas = $linha['estrelas'];
 
-            echo "<p>$titulo ($ano_lancamento) - nota $estrelas/5 <a href='editar_filme.php?id=$idfilme'>Editar</a></p>";
+            echo "<p>$titulo ($ano_lancamento) - nota = str_repeat("★", $estrelas) . str_repeat("☆", 5 - $estrelas); <a href='editar_filme.php?id=$idfilme'>Editar</a></p>";
         }
         ?>
 
@@ -64,7 +64,7 @@ $musicas = mysqli_query($conexao, $sql_musicas);
             $ano_lancamento = $linha['ano_lancamento'];
             $estrelas = $linha['estrelas'];
 
-            echo "<p>$titulo ($ano_lancamento) - nota $estrelas/5 <a href='editar_serie.php?id=$idserie'>Editar</a></p>";
+            echo "<p>$titulo ($ano_lancamento) - nota = str_repeat("★", $estrelas) . str_repeat("☆", 5 - $estrelas); <a href='editar_serie.php?id=$idserie'>Editar</a></p>";
         }
         ?>
 
@@ -76,7 +76,7 @@ $musicas = mysqli_query($conexao, $sql_musicas);
             $artista = $linha['artista'];
             $estrelas = $linha['estrelas'];
 
-            echo "<p>$titulo ($artista) - nota $estrelas/5 <a href='editar_musica.php?id=$idmusica'>Editar</a></p>";
+            echo "<p>$titulo ($artista) - nota = str_repeat("★", $estrelas) . str_repeat("☆", 5 - $estrelas); <a href='editar_musica.php?id=$idmusica'>Editar</a></p>";
         }
         ?>
     </div>

@@ -8,6 +8,7 @@ require_once "verificar_sessao.php";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Logar música</title>
+    <link href="style.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
@@ -30,13 +31,13 @@ require_once "verificar_sessao.php";
             <input type="date" name="dia_ouvido" class="form-control"> <br><br>
 
             Nota: <br>
-            <select name="estrelas" class="form-select">
-                <option value="1">1 estrela</option>
-                <option value="2">2 estrelas</option>
-                <option value="3">3 estrelas</option>
-                <option value="4">4 estrelas</option>
-                <option value="5">5 estrelas</option>
-            </select> <br><br>
+            <div class="estrelas">
+              <input type="radio" id="estrela5" name="estrelas" value="5"><label for="estrela5">★</label>
+              <input type="radio" id="estrela4" name="estrelas" value="4"><label for="estrela4">★</label>
+              <input type="radio" id="estrela3" name="estrelas" value="3"><label for="estrela3">★</label>
+              <input type="radio" id="estrela2" name="estrelas" value="2"><label for="estrela2">★</label>
+              <input type="radio" id="estrela1" name="estrelas" value="1" required><label for="estrela1">★</label>
+            </div> <br><br> <br><br>
 
             Review: <br>
             <textarea name="review" rows="5" class="form-control"></textarea> <br><br>

@@ -1,155 +1,26 @@
-:root {
-    --fundo: #f4f1ec;
-    --texto: #2b2b2b;
-    --principal: #2f7d5b;
-    --principal-escuro: #24634a;
-    --borda: #e2ddd5;
-}
 
-/* Página */
-body {
-    background-color: var(--fundo);
-    color: var(--texto);
-    font-family: "Segoe UI", Arial, sans-serif;
-    padding-bottom: 40px;
-}
+@import url('https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&family=Pixelify+Sans:wght@400..700&display=swap');
 
-h2 {
-    font-weight: bold;
-    margin-top: 10px;
-    margin-bottom: 20px;
-}
 
-h4 {
-    margin-top: 25px;
-    margin-bottom: 10px;
-    color: var(--principal-escuro);
-}
-
-a {
-    color: var(--principal);
-}
-
-a:hover {
-    color: var(--principal-escuro);
-}
-
-/* Menu */
-.navbar {
-    background-color: #1f1f1f !important;
-    padding: 12px 0;
-}
-
-.navbar-brand {
-    font-weight: bold;
-    font-size: 1.5rem;
-    letter-spacing: 1px;
-}
-
-/* Conteúdo principal em forma de "caixa" */
-.container {
-    background-color: #fff;
-    border-radius: 10px;
-    padding: 25px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-}
-
-/* O container do menu não fica com cara de caixa */
-.navbar .container {
-    background-color: transparent;
-    box-shadow: none;
-    padding: 0 12px;
-}
-
-/* Botões */
-.btn {
-    border-radius: 6px;
-}
-
-.btn-success {
-    background-color: var(--principal);
-    border-color: var(--principal);
-}
-
-.btn-success:hover {
-    background-color: var(--principal-escuro);
-    border-color: var(--principal-escuro);
-}
-
-/* Espaço entre o botão e o link ao lado (ex.: Salvar / Voltar) */
-.btn + a {
-    margin-left: 12px;
-}
-
-/* Formulários */
-.form-control,
-.form-select {
-    border: 1px solid var(--borda);
-    border-radius: 6px;
-}
-
-.form-control:focus,
-.form-select:focus {
-    border-color: var(--principal);
-    box-shadow: 0 0 0 3px rgba(47, 125, 91, 0.2);
-}
-
-/* Checkboxes de gênero lado a lado, em "pílulas" */
-form label {
-    display: inline-block;
-    background-color: var(--fundo);
-    border: 1px solid var(--borda);
-    border-radius: 20px;
-    padding: 4px 12px;
-    margin: 4px 4px 4px 0;
-    cursor: pointer;
-}
-
-/* Na tela de login os labels são títulos de campo, não pílulas */
-form .form-label {
-    display: block;
-    background: none;
-    border: none;
-    padding: 0;
-    margin: 0 0 6px 0;
-    cursor: default;
-}
-
-/* Cards da lista de filmes, séries e músicas */
-.card {
-    border: 1px solid var(--borda);
-    border-radius: 10px;
-    transition: box-shadow 0.2s;
-}
-
-.card:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-
-.card-title {
-    font-weight: bold;
-}
-
-/* Listas da página de favoritos */
-.list-group-item {
-    border-color: var(--borda);
-}
-
-/* Itens das listas da home e da pesquisa */
-.container > p {
-    background-color: var(--fundo);
-    border-left: 4px solid var(--principal);
-    border-radius: 4px;
-    padding: 8px 12px;
-    margin-bottom: 6px;
-}
-
-/* Fotos de perfil redondas */
 img[src^="imagem_usuario"] {
     width: 100px;
     height: 100px;
     object-fit: cover;
     border-radius: 50%;
-    border: 3px solid var(--principal);
+    border: 3px solid ;
+    border-color: rgb(94, 168, 51);
     margin: 10px 0;
+}
+
+/* Home: foto e "Olá, nome" lado a lado */
+.saudacao {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-family: "Pixelify Sans";
+}
+
+.navbar-brand{
+    font-family: "Pixelify Sans";
 }
