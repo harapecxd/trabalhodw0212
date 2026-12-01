@@ -1,6 +1,6 @@
 <nav class="navbar navbar-dark bg-dark mb-4">
     <div class="container">
-        <a class="navbar-brand" href="home.php">Replay</a>
+        <a class="navbar-brand" href="home.php">Replay Room</a>
         <div class="d-flex flex-wrap gap-1">
             <a class="btn btn-outline-light btn-sm" href="listar_filme.php">Filmes</a>
             <a class="btn btn-outline-light btn-sm" href="listar_serie.php">Séries</a>
